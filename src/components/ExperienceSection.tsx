@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Building2, CheckCircle2, MapPin } from 'lucide-react';
+import { Briefcase, Calendar, CheckCircle2, Layers, MapPin } from 'lucide-react';
 import { PROFILE_DATA, type Language } from '../data/profileData';
 import { t } from '../utils/portfolioUtils';
 
@@ -9,163 +9,186 @@ interface ExperienceSectionProps {
 }
 
 export function ExperienceSection({ lang }: ExperienceSectionProps) {
-  const [activeHighlightIndex, setActiveHighlightIndex] = useState<number>(0);
-  const exp = PROFILE_DATA.experiences[0];
-  const highlights = exp.highlights[lang];
+  const [selectedExpId, setSelectedExpId] = useState<string>(PROFILE_DATA.experiences[0].id);
+  const [showAll, setShowAll] = useState<boolean>(false);
 
-  const focusLabels =
-    lang === 'id'
-      ? ['Rekonsiliasi & BRV', 'SLIK & Parser IDEB', 'Otomasi SP 1–3 & Kas']
-      : ['Reconciliation & BRV', 'SLIK & IDEB Parser', 'SP 1–3 & Cash Audit'];
+  const selectedExp =
+    PROFILE_DATA.experiences.find((item) => item.id === selectedExpId) ??
+    PROFILE_DATA.experiences[0];
+
+  const displayedExperiences = showAll ? PROFILE_DATA.experiences : [selectedExp];
 
   return (
     <section
       id="experience"
-      className="print-compact-section border-b border-white/[0.08] py-14 sm:py-16 lg:py-20"
+      className="border-b border-white/[0.08] py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1140px] px-4 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl"
-        >
-          <p className="font-mono text-xs font-medium text-[#38BDF8] print-text-accent">
-            {t(PROFILE_DATA.sections.experience.kicker, lang)}
-          </p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl print-text-primary">
-            {t(PROFILE_DATA.sections.experience.title, lang)}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base print-text-secondary">
-            {t(PROFILE_DATA.sections.experience.subtitle, lang)}
-          </p>
-        </motion.div>
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-xl"
+          >
+            <p className="font-mono text-xs font-medium text-[#38BDF8]">
+              {t(PROFILE_DATA.sections.experience.kicker, lang)}
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
+              {t(PROFILE_DATA.sections.experience.title, lang)}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+              {t(PROFILE_DATA.sections.experience.subtitle, lang)}
+            </p>
+          </motion.div>
+
+          <div
+            role="group"
+            aria-label={lang === 'id' ? 'Mode tampilan pengalaman' : 'Experience view mode'}
+            className="flex items-center gap-1.5 self-start rounded-xl border border-white/[0.08] bg-[#111827]/90 p-1.5 sm:self-auto shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => setShowAll(false)}
+              aria-pressed={!showAll}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                !showAll
+                  ? 'bg-[#10B981] text-[#042F2E]'
+                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+              }`}
+            >
+              <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t(PROFILE_DATA.sections.experience.focusModeLabel, lang)}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowAll(true)}
+              aria-pressed={showAll}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                showAll
+                  ? 'bg-[#10B981] text-[#042F2E]'
+                  : 'text-[#94A3B8] hover:text-[#F8FAFC]'
+              }`}
+            >
+              <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t(PROFILE_DATA.sections.experience.showAllLabel, lang)} (4)</span>
+            </button>
+          </div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12"
         >
-          {/* Left Timeline Node Summary */}
-          <div className="print-surface print-break-inside-avoid rounded-xl border border-white/[0.08] bg-[#111827]/90 p-6 backdrop-blur-md lg:col-span-5">
-            <div className="flex items-center justify-between gap-2 text-xs text-[#94A3B8] print-text-secondary">
-              <span className="font-mono text-[#38BDF8] print-text-accent">{exp.code}</span>
-              <span aria-hidden="true">·</span>
-              <span className="font-mono">{t(exp.period, lang)}</span>
-            </div>
-
-            <h3 className="mt-3 text-xl font-bold text-[#F8FAFC] print-text-primary">
-              {t(exp.role, lang)}
-            </h3>
-
-            <div className="mt-2 flex flex-col gap-1.5 text-sm text-[#94A3B8] print-text-secondary">
-              <div className="inline-flex items-center gap-2">
-                <Building2 className="h-4 w-4 shrink-0 text-[#10B981]" aria-hidden="true" />
-                <span>{t(exp.organization, lang)}</span>
-              </div>
-              <div className="inline-flex items-center gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-[#10B981]" aria-hidden="true" />
-                <span>{exp.locations}</span>
-              </div>
-            </div>
-
-            <p className="mt-4 border-t border-white/[0.08] pt-4 text-sm leading-relaxed text-[#94A3B8] print-text-secondary">
-              {t(exp.summary, lang)}
-            </p>
-
-            <div className="mt-5 border-t border-white/[0.08] pt-4">
-              <div className="text-xs font-medium text-[#94A3B8] print-text-secondary">
-                {lang === 'id' ? 'Perangkat & Alur Kerja:' : 'Core Tools & Workflows:'}
-              </div>
-              <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs text-[#38BDF8] print-text-accent">
-                {exp.tools.map((tool, index) => (
-                  <span key={tool} className="inline-flex items-center gap-2.5">
-                    <span>{tool}</span>
-                    {index < exp.tools.length - 1 && (
-                      <span className="text-[#475569]" aria-hidden="true">
-                        ·
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </div>
-            </div>
+          {/* Left Interactive Chronological Timeline Rail */}
+          <div
+            role="tablist"
+            aria-label={lang === 'id' ? 'Daftar riwayat pekerjaan' : 'Work history timeline'}
+            aria-orientation="vertical"
+            className="flex flex-col gap-3 lg:col-span-5"
+          >
+            {PROFILE_DATA.experiences.map((item) => {
+              const isSelected = !showAll && item.id === selectedExp.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected || showAll}
+                  onClick={() => {
+                    setSelectedExpId(item.id);
+                    setShowAll(false);
+                  }}
+                  className={`group flex w-full flex-col rounded-xl border p-4 text-left transition-all duration-150 cursor-pointer ${
+                    isSelected
+                      ? 'border-[#10B981]/60 bg-[#111827] shadow-[0_8px_24px_-12px_rgba(16,185,129,0.25)]'
+                      : 'border-white/[0.08] bg-[#111827]/60 hover:border-white/20 hover:bg-[#111827]/90'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span
+                      className={`font-mono font-semibold ${
+                        isSelected ? 'text-[#10B981]' : 'text-[#38BDF8]'
+                      }`}
+                    >
+                      {item.code} · {item.organization}
+                    </span>
+                    <span className="font-mono text-[11px] text-[#94A3B8]">
+                      {t(item.period, lang)}
+                    </span>
+                  </div>
+                  <div className="mt-1.5 text-base font-bold text-[#F8FAFC]">
+                    {t(item.role, lang)}
+                  </div>
+                  <div className="mt-1 text-xs text-[#94A3B8]">{item.locations}</div>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Right Interactive Responsibility Timeline */}
-          <div className="print-surface rounded-xl border border-white/[0.08] bg-[#111827]/90 p-6 backdrop-blur-md lg:col-span-7">
-            <div
-              role="tablist"
-              aria-label={lang === 'id' ? 'Fokus Tanggung Jawab' : 'Responsibility Focus'}
-              className="no-print mb-5 flex flex-wrap gap-2 border-b border-white/[0.08] pb-4"
-            >
-              {focusLabels.map((label, idx) => {
-                const isSelected = activeHighlightIndex === idx;
-                return (
-                  <button
-                    key={label}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setActiveHighlightIndex(idx)}
-                    className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#10B981] text-[#042F2E]'
-                        : 'border border-white/[0.08] bg-[#0B0F19]/60 text-[#94A3B8] hover:border-white/20 hover:text-[#F8FAFC]'
-                    }`}
-                  >
-                    <span className="mr-1.5 font-mono opacity-80">0{idx + 1}.</span>
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
+          {/* Right Detailed Responsibility Panel */}
+          <div className="space-y-5 lg:col-span-7">
+            {displayedExperiences.map((exp) => (
+              <article
+                key={exp.id}
+                className="rounded-xl border border-white/[0.08] bg-[#111827]/90 p-6 backdrop-blur-md"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
+                  <span className="font-mono font-semibold text-[#38BDF8]">
+                    {exp.code} · {exp.organization}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[#10B981]">
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t(exp.period, lang)}
+                  </span>
+                </div>
 
-            <ol className="space-y-4">
-              {highlights.map((item, idx) => {
-                const isFocused = activeHighlightIndex === idx;
-                return (
-                  <li
-                    key={idx}
-                    className={`print-break-inside-avoid rounded-lg border p-4 transition-colors duration-200 ${
-                      isFocused
-                        ? 'border-[#10B981]/50 bg-[#0B0F19]/80'
-                        : 'border-white/[0.06] bg-[#0B0F19]/40 hover:border-white/[0.12]'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setActiveHighlightIndex(idx)}
-                      className="flex w-full items-start gap-3.5 text-left cursor-pointer"
+                <h3 className="mt-2.5 text-xl font-bold text-[#F8FAFC]">
+                  {t(exp.role, lang)}
+                </h3>
+
+                <div className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[#94A3B8]">
+                  <MapPin className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+                  <span>{exp.locations}</span>
+                </div>
+
+                <p className="mt-3.5 border-t border-white/[0.08] pt-3.5 text-sm leading-relaxed text-[#CBD5E1]">
+                  {t(exp.summary, lang)}
+                </p>
+
+                <ul className="mt-4 space-y-2.5">
+                  {exp.highlights[lang].map((bullet) => (
+                    <li
+                      key={bullet}
+                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#94A3B8]"
                     >
                       <CheckCircle2
-                        className={`mt-0.5 h-4 w-4 shrink-0 transition-colors ${
-                          isFocused ? 'text-[#10B981]' : 'text-[#64748B]'
-                        }`}
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#10B981]"
                         aria-hidden="true"
                       />
-                      <div className="min-w-0 flex-1">
-                        <div className="mb-1 flex items-center gap-2 font-mono text-xs text-[#38BDF8] print-text-accent">
-                          <span>0{idx + 1}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{focusLabels[idx]}</span>
-                        </div>
-                        <p
-                          className={`text-sm leading-relaxed print-text-primary ${
-                            isFocused ? 'text-[#F8FAFC]' : 'text-[#94A3B8]'
-                          }`}
-                        >
-                          {item}
-                        </p>
-                      </div>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-5 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-white/[0.08] pt-4 font-mono text-xs text-[#38BDF8]">
+                  {exp.tools.map((tool, index) => (
+                    <span key={tool} className="inline-flex items-center gap-2.5">
+                      <span>{tool}</span>
+                      {index < exp.tools.length - 1 && (
+                        <span className="text-[#475569]" aria-hidden="true">
+                          ·
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </motion.div>
       </div>

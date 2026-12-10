@@ -59,7 +59,7 @@ function AnimatedMetricCard({
       className="print-surface print-break-inside-avoid rounded-xl border border-white/[0.08] bg-[#111827]/90 p-5 backdrop-blur-md transition-colors duration-200 hover:border-[#10B981]/40"
     >
       <div className="font-mono text-2xl font-bold tracking-tight text-[#10B981] tabular-nums sm:text-3xl print-text-accent">
-        {formatMetricValue(displayValue, metric.suffix)}
+        {formatMetricValue(displayValue, metric.suffix, metric.id)}
       </div>
       <div className="mt-1.5 text-sm font-semibold text-[#F8FAFC] print-text-primary">
         {t(metric.label, lang)}
@@ -97,7 +97,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
               </div>
 
               <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#94A3B8] print-text-secondary">
-                <span className="font-mono text-[#38BDF8] print-text-accent">
+                <span className="font-mono font-semibold text-[#38BDF8] print-text-accent">
                   {PROFILE_DATA.fullName}
                 </span>
                 <span aria-hidden="true">·</span>
@@ -153,8 +153,8 @@ export function HeroSection({ lang }: HeroSectionProps) {
                   src={PROFILE_DATA.heroImage}
                   alt={
                     lang === 'id'
-                      ? 'Ruang kerja analisis keuangan, rekonsiliasi, dan pengembangan IoT Alif Adji'
-                      : 'Alif Adji financial reconciliation, automation, and IoT engineering workstation'
+                      ? 'Ruang kerja analisis keuangan, rekonsiliasi, dan pengembangan IoT Alif Adji Shaputra'
+                      : 'Alif Adji Shaputra financial reconciliation, automation, and IoT engineering workstation'
                   }
                   referrerPolicy="no-referrer"
                   onError={() => setImageError(true)}
@@ -163,7 +163,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
               ) : (
                 <div className="flex h-full min-h-[260px] flex-col items-center justify-center bg-gradient-to-br from-[#0B0F19] via-[#111827] to-[#064E3B]/40 p-6 text-center">
                   <Monitor className="mb-3 h-10 w-10 text-[#10B981]" aria-hidden="true" />
-                  <p className="text-sm font-semibold text-[#F8FAFC]">{PROFILE_DATA.fullName}</p>
+                  <p className="text-sm font-semibold text-[#F8FAFC]">{PROFILE_DATA.displayName}</p>
                   <p className="mt-1 text-xs text-[#94A3B8]">
                     {t(PROFILE_DATA.hero.workspaceCaption, lang)}
                   </p>
@@ -184,7 +184,7 @@ export function HeroSection({ lang }: HeroSectionProps) {
                     {t(PROFILE_DATA.availabilityShort, lang)}
                   </span>
                   <span className="font-mono text-xs text-[#38BDF8]">
-                    Pemalang · ID
+                    Pemalang, ID
                   </span>
                 </div>
               </div>

@@ -19,7 +19,7 @@ export interface ExperienceItem {
   id: string;
   code: string;
   role: BilingualText;
-  organization: BilingualText;
+  organization: string;
   locations: string;
   period: BilingualText;
   summary: BilingualText;
@@ -46,8 +46,15 @@ export interface ProjectItem {
   stack: string[];
   image: string;
   liveDemoUrl?: string;
-  repoUrl?: string;
   spanWide?: boolean;
+}
+
+export interface TechnicalSkillItem {
+  id: string;
+  name: BilingualText;
+  levelLabel: BilingualText;
+  detail: BilingualText;
+  percent: number;
 }
 
 export interface SkillPillar {
@@ -66,45 +73,61 @@ export interface EducationItem {
   id: string;
   code: string;
   institution: string;
+  period: BilingualText;
   program: BilingualText;
-  focus: BilingualText;
+  scoreHighlight: BilingualText;
+  details: BilingualText;
+}
+
+export interface OrganizationItem {
+  id: string;
+  code: string;
+  organization: string;
+  role: BilingualText;
   period: string;
-  highlights: {
-    id: string[];
-    en: string[];
-  };
+  description: BilingualText;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: BilingualText;
+  issuer: string;
+  year: string;
+  featured?: boolean;
+  badgeLabel?: BilingualText;
 }
 
 /**
- * Pusat konfigurasi data profil Alif Adji.
- * Perbarui email, nomor WhatsApp, tautan sosial media, pengalaman, dan daftar proyek langsung di file ini.
+ * Pusat konfigurasi data profil resmi ALIF ADJI SHAPUTRA.
+ * Seluruh identitas, kontak, pengalaman kerja, pendidikan, organisasi, sertifikasi, keahlian, dan proyek dikelola di file ini.
  */
 export const PROFILE_DATA = {
   monogram: 'AA.',
-  fullName: 'Alif Adji',
+  fullName: 'ALIF ADJI SHAPUTRA',
+  displayName: 'Alif Adji Shaputra',
   headline: 'Administration & Financial Reconciliation Specialist | Workflow Automation & Web/IoT Builder',
-  location: 'Pemalang, Jawa Tengah, Indonesia',
+  location: 'Pegongsoran, Pemalang, Jawa Tengah',
   availability: {
     id: 'Siap untuk Peluang Profesional & Kolaborasi Proyek',
     en: 'Available for Professional Opportunities & Project Collaboration',
   },
   availabilityShort: {
     id: 'Tersedia untuk Kolaborasi',
-    en: 'Open to Collaboration',
+    en: 'Available for Collaboration',
   },
   heroImage: '/src/assets/images/hero_executive_workspace_1796876069403.jpg',
   contact: {
     email: 'alifadji135@gmail.com',
-    // Perbarui nomor WhatsApp aktif Anda di dua field di bawah ini sebelum deploy publik:
-    whatsappDisplay: '+62 812-0000-0000',
-    whatsappNumber: '6281200000000',
+    whatsappDisplay: '+62881037280094',
+    whatsappNumber: '62881037280094',
     githubUrl: 'https://github.com/Mas-Alip',
     githubHandle: 'github.com/Mas-Alip',
   },
   nav: {
     about: { id: 'Tentang', en: 'About' },
     experience: { id: 'Pengalaman', en: 'Experience' },
-    projects: { id: 'Proyek Unggulan', en: 'Projects' },
+    projects: { id: 'Proyek', en: 'Projects' },
+    credentials: { id: 'Organisasi', en: 'Credentials' },
     skills: { id: 'Keahlian', en: 'Skills' },
     contact: { id: 'Kontak', en: 'Contact' },
     downloadCv: { id: 'Unduh CV / Cetak PDF', en: 'Download CV / Print PDF' },
@@ -112,15 +135,15 @@ export const PROFILE_DATA = {
   hero: {
     titlePrefix: {
       id: 'Presisi Administrasi Keuangan,',
-      en: 'Precision in Financial Reconciliation,',
+      en: 'Precision in Financial Administration,',
     },
     titleHighlight: {
       id: 'Diperkuat Otomasi Digital & IoT',
-      en: 'Elevated by Automation & IoT',
+      en: 'Powered by Automation & IoT',
     },
     summary: {
-      id: 'Menggabungkan ketelitian operasional rekonsiliasi perbankan AR/AP dan analisis kredit OJK dengan kemampuan membangun alat otomatisasi kerja (Excel VBA, aplikasi web modern, hingga prototipe mikrokontroler ESP32). Berfokus pada eliminasi kesalahan manual dan percepatan pelaporan lintas cabang.',
-      en: 'Combining operational precision in AR/AP bank reconciliation and OJK credit analysis with hands-on capability to build digital workflow automation—from Excel VBA parsers and modern React web apps to ESP32 IoT prototypes. Focused on eliminating manual bottlenecks and accelerating multi-branch reporting.',
+      id: 'Individu multitalenta dengan pengalaman terpadu di bidang Administrasi Keuangan (AR/AP), Perbankan/Pembiayaan, Operasional & Umum, serta Teknologi Informasi (Web, Otomasi Alur Kerja, dan IoT). Terbiasa bekerja secara tim maupun mandiri dengan ketelitian tinggi, disiplin, dan berorientasi pada efisiensi sistem.',
+      en: 'Versatile professional with integrated experience across Financial Administration (AR/AP), Banking & Financing, General Operations, and Information Technology (Web Development, Workflow Automation, and IoT). Accustomed to both collaborative teamwork and autonomous execution with high accuracy, discipline, and system efficiency.',
     },
     primaryCta: {
       id: 'Lihat Proyek Nyata',
@@ -137,53 +160,55 @@ export const PROFILE_DATA = {
   },
   metrics: [
     {
-      id: 'branches',
-      value: 3,
-      suffix: ' Wilayah',
-      label: {
-        id: 'Cakupan Rekonsiliasi Cabang',
-        en: 'Multi-Branch Reconciliation',
-      },
-      detail: {
-        id: 'Pemalang, Kajen, dan Pekalongan',
-        en: 'Pemalang, Kajen, and Pekalongan',
-      },
-    },
-    {
-      id: 'projects',
+      id: 'experience-roles',
       value: 4,
-      suffix: '+ Solusi',
+      suffix: ' Peran Lintas Industri',
       label: {
-        id: 'Proyek Web, VBA & IoT',
-        en: 'Web, VBA & IoT Solutions',
+        id: 'Rekam Jejak Profesional',
+        en: 'Cross-Industry Track Record',
       },
       detail: {
-        id: 'Dari parser kredit hingga ESP32',
-        en: 'From credit parsers to ESP32 nodes',
+        id: 'Pembiayaan AR/AP, Perbankan, Umum & IT',
+        en: 'AR/AP Finance, Banking, GA & IT',
       },
     },
     {
-      id: 'notices',
-      value: 100,
-      suffix: '% Terstruktur',
+      id: 'gpa',
+      value: 376,
+      suffix: '',
       label: {
-        id: 'Alur Audit & Dokumen SP 1–3',
-        en: 'Audit & SP 1–3 Automation',
+        id: 'IPK Informatika (144 SKS)',
+        en: 'Informatics GPA (144 Credits)',
       },
       detail: {
-        id: 'Verifikasi mutasi BCA Bisnis & BRV',
-        en: 'BCA Bisnis & BRV verification flow',
+        id: 'Universitas Pancasakti Tegal · Sem 8',
+        en: 'Pancasakti University Tegal · Sem 8',
+      },
+    },
+    {
+      id: 'certifications',
+      value: 7,
+      suffix: ' Sertifikasi & Pelatihan',
+      label: {
+        id: 'Kompetensi Tersertifikasi',
+        en: 'Verified Credentials',
+      },
+      detail: {
+        id: 'Termasuk BNSP Operator Komputer Muda',
+        en: 'Including BNSP Junior Computer Operator',
       },
     },
   ] as MetricItem[],
   sections: {
     experience: {
-      kicker: { id: 'Rekam Jejak Operasional', en: 'Operational Track Record' },
-      title: { id: 'Pengalaman Profesional', en: 'Professional Experience' },
+      kicker: { id: 'Kronologis Terbaru ke Terlama', en: 'Reverse-Chronological Career' },
+      title: { id: 'Pengalaman Kerja', en: 'Work Experience' },
       subtitle: {
-        id: 'Eksekusi administrasi keuangan harian yang dipadukan dengan rekayasa alat bantu untuk memangkas waktu proses manual.',
-        en: 'Daily financial administration executed alongside custom tooling engineered to cut manual processing cycles.',
+        id: 'Perjalanan karier terpadu dari manufaktur IT dan perbankan hingga manajemen keuangan AR/AP dan rekonsiliasi transaksi harian.',
+        en: 'Integrated career progression spanning IT manufacturing, banking operations, micro-financing, and daily AR/AP reconciliation.',
       },
+      showAllLabel: { id: 'Tampilkan Semua', en: 'Expand All' },
+      focusModeLabel: { id: 'Mode Fokus', en: 'Focus View' },
     },
     projects: {
       kicker: { id: 'Karya Terpilih', en: 'Selected Works' },
@@ -202,67 +227,379 @@ export const PROFILE_DATA = {
       detailsLabel: { id: 'Detail Arsitektur', en: 'Architecture Details' },
       closeLabel: { id: 'Tutup', en: 'Close' },
     },
+    education: {
+      kicker: { id: 'Latar Belakang Akademik', en: 'Academic Background' },
+      title: { id: 'Riwayat Pendidikan', en: 'Education History' },
+    },
+    credentials: {
+      kicker: { id: 'Kepemimpinan & Lisensi', en: 'Leadership & Licensing' },
+      title: { id: 'Pengalaman Organisasi & Sertifikasi', en: 'Organizations & Certifications' },
+      subtitle: {
+        id: 'Rekam jejak kepemimpinan organisasi yang dilengkapi dengan sertifikasi kompetensi nasional (BNSP) serta pelatihan teknis berkelanjutan.',
+        en: 'Organizational leadership experience complemented by national competency certification (BNSP) and continuous technical training.',
+      },
+      orgCardTitle: { id: 'Pengalaman Organisasi', en: 'Organizational Experience' },
+      certCardTitle: { id: 'Sertifikasi & Kompetensi', en: 'Certifications & Training' },
+    },
     skills: {
       kicker: { id: 'Kompetensi Inti', en: 'Core Capabilities' },
-      title: { id: 'Keahlian & Tech Stack', en: 'Skills & Tech Stack' },
+      title: { id: 'Keahlian Teknis & Soft Skills', en: 'Technical & Soft Skills' },
       subtitle: {
-        id: 'Tiga pilar keahlian yang saling melengkapi antara tata kelola keuangan, pengembangan perangkat lunak, dan integrasi sensor fisik.',
-        en: 'Three complementary pillars uniting financial governance, software engineering, and physical sensor integration.',
+        id: 'Kombinasi kemahiran administrasi keuangan, penguasaan perangkat lunak perkantoran & TI, serta etos kerja yang teruji.',
+        en: 'Combined mastery of financial administration, office & IT tooling, and disciplined professional work ethic.',
       },
-    },
-    education: {
-      kicker: { id: 'Fondasi Akademik', en: 'Academic Foundation' },
-      title: { id: 'Pendidikan & Pengembangan Akademik', en: 'Education & Academic Development' },
+      technicalTitle: { id: 'Kemampuan Teknis', en: 'Technical Proficiency' },
+      softSkillsTitle: { id: 'Kepribadian & Etos Kerja', en: 'Work Ethic & Soft Skills' },
+      pillarsTitle: { id: 'Pilar Spesialisasi Lintas Bidang', en: 'Cross-Domain Specialization Pillars' },
     },
     contact: {
       kicker: { id: 'Kolaborasi & Rekrutmen', en: 'Collaboration & Hiring' },
       title: { id: 'Mari Terhubung', en: "Let's Connect" },
       subtitle: {
-        id: 'Terbuka untuk posisi Administration & Financial Reconciliation, Workflow Automation Specialist, maupun kolaborasi pengembangan aplikasi Web dan IoT.',
-        en: 'Open to Administration & Financial Reconciliation roles, Workflow Automation Specialist opportunities, and Web/IoT project collaborations.',
+        id: 'Terbuka untuk posisi Administration & Financial Reconciliation (AR/AP), Perbankan/Operasional, serta proyek Workflow Automation, Web, dan IoT.',
+        en: 'Open to Administration & Financial Reconciliation (AR/AP), Banking Operations, and Workflow Automation, Web, or IoT project collaborations.',
       },
       copyEmail: { id: 'Salin Email', en: 'Copy Email' },
-      copyWhatsapp: { id: 'Salin WhatsApp', en: 'Copy WhatsApp' },
+      copyWhatsapp: { id: 'Salin Nomor', en: 'Copy Number' },
+      chatWhatsapp: { id: 'Chat WhatsApp', en: 'Chat on WhatsApp' },
       openGithub: { id: 'Kunjungi GitHub', en: 'Visit GitHub' },
-      printCv: { id: 'Cetak / Simpan PDF', en: 'Print / Save PDF' },
+      printCv: { id: 'Unduh CV / Cetak PDF', en: 'Download CV / Print PDF' },
     },
   },
   experiences: [
     {
-      id: 'exp-ar-ap',
-      code: 'EXP-01',
+      id: 'exp-ccm-finance',
+      code: '01',
       role: {
-        id: 'Admin AR/AP & Financial Reconciliation',
-        en: 'AR/AP Admin & Financial Reconciliation Specialist',
+        id: 'Admin AR & AP',
+        en: 'AR & AP Administrator',
       },
-      organization: {
-        id: 'Operasional Pembiayaan & Posko Cabang',
-        en: 'Multi-Branch Financing Operations',
-      },
+      organization: 'PT CCM FINANCE',
       locations: 'Pemalang · Kajen · Pekalongan',
       period: {
-        id: 'Operasional Lintas Posko',
-        en: 'Multi-Branch Operations',
+        id: 'Februari 2026 – Sekarang',
+        en: 'February 2026 – Present',
       },
       summary: {
-        id: 'Bertanggung jawab atas integritas pencatatan kas masuk-keluar, verifikasi mutasi bank harian, analisis kelayakan kredit debitur, dan otomatisasi dokumen penagihan di tiga wilayah operasional.',
-        en: 'Accountable for cash-in/cash-out ledger integrity, daily bank mutation verification, debtor creditworthiness analysis, and automated collection documentation across three regional hubs.',
+        id: 'Mengelola ketepatan input angsuran collection transfer, rekonsiliasi harian lintas transaksi, dokumentasi penarikan unit, serta keseimbangan laporan penjualan dan Account Payable tanpa selisih.',
+        en: 'Managing collection bank transfer entries, daily cross-transaction reconciliation, unit repossession reporting, and zero-discrepancy daily balancing across sales and accounts payable.',
       },
       highlights: {
         id: [
-          'Mengelola verifikasi mutasi rekening harian (BCA Bisnis), rekonsiliasi laporan harian (Rekonsel Harian), serta penyusunan Bank Receipt Voucher (BRV) lintas cabang posko Pemalang, Kajen, dan Pekalongan.',
-          'Melakukan evaluasi kelayakan kredit nasabah melalui analisis laporan SLIK & IDEB OJK, sekaligus membangun parser otomatis file .txt IDEB ke format Excel terstruktur untuk pelaporan cepat ke tim pemasaran.',
-          'Mengotomatiskan alur administratif penagihan (pembuatan Surat Peringatan SP 1–3 berbasis mail merge terintegrasi) dan rekonsiliasi kas setoran kolektor secara akurat.',
+          'Melakukan penginputan data angsuran collection via transfer ke rekening kantor secara akurat.',
+          'Menyusun laporan rekonsiliasi harian lintas transaksi.',
+          'Membuat laporan penarikan barang / kendaraan (jika ada) secara tertib.',
+          'Memastikan laporan penjualan dan account payable (AP) seimbang tanpa selisih setiap hari (termasuk optimalisasi otomasi Excel & SLIK/IDEB).',
         ],
         en: [
-          'Managed daily bank account mutation verification (BCA Bisnis), daily financial reconciliation (Rekonsel Harian), and Bank Receipt Voucher (BRV) compilation across Pemalang, Kajen, and Pekalongan branch hubs.',
-          'Evaluated customer creditworthiness using OJK SLIK & IDEB reports while engineering an automated .txt IDEB parser into formatted Excel workbooks for rapid marketing team review.',
-          'Automated collection administration workflows—generating integrated mail-merge Warning Letters (SP 1–3)—and reconciled daily collector cash remittances with zero discrepancy.',
+          'Accurately recorded collection installment payments received via bank transfers to company accounts.',
+          'Compiled daily cross-transaction financial reconciliation reports.',
+          'Prepared orderly repossession reports for goods or vehicles whenever applicable.',
+          'Ensured daily sales and accounts payable (AP) reports balanced with zero discrepancy, supported by Excel automation and SLIK/IDEB workflows.',
         ],
       },
-      tools: ['BCA Bisnis', 'Rekonsel & BRV', 'SLIK / IDEB OJK', 'Excel VBA Macro', 'Mail Merge SP 1–3'],
+      tools: ['BCA Bisnis', 'Rekonsiliasi Harian', 'AR & AP', 'Excel VBA & SLIK/IDEB', 'BRV'],
+    },
+    {
+      id: 'exp-nur-insani',
+      code: '02',
+      role: {
+        id: 'Account Officer',
+        en: 'Account Officer',
+      },
+      organization: 'KSPPS NUR INSANI',
+      locations: 'Pemalang, Jawa Tengah',
+      period: {
+        id: 'November 2024 – Juli 2025',
+        en: 'November 2024 – July 2025',
+      },
+      summary: {
+        id: 'Bertanggung jawab melakukan akuisisi pelaku usaha mikro, menganalisis kelayakan pembiayaan, serta menjaga kemitraan jangka panjang dengan nasabah.',
+        en: 'Responsible for micro-enterprise prospecting, financing feasibility analysis, and maintaining long-term customer relationships.',
+      },
+      highlights: {
+        id: [
+          'Melakukan prospek dan pemetaan potensi kepada pelaku usaha mikro.',
+          'Melaksanakan proses analisis dan pemberian pinjaman pembiayaan usaha mikro.',
+          'Menjalin dan menjaga hubungan baik jangka panjang dengan konsumen/nasabah.',
+        ],
+        en: [
+          'Conducted field prospecting and market potential mapping for micro-business owners.',
+          'Executed creditworthiness analysis and micro-financing loan disbursement.',
+          'Built and maintained long-term trust and relationships with clients.',
+        ],
+      },
+      tools: ['Analisis Pembiayaan Mikro', 'Survei Lapangan', 'Manajemen Nasabah'],
+    },
+    {
+      id: 'exp-bpr-central-artha',
+      code: '03',
+      role: {
+        id: 'Staff Umum / General Affair',
+        en: 'General Affair Staff',
+      },
+      organization: 'PT. BPR CENTRAL ARTHA',
+      locations: 'Pemalang, Jawa Tengah',
+      period: {
+        id: 'Mei – Oktober 2024',
+        en: 'May – October 2024',
+      },
+      summary: {
+        id: 'Mendukung kelancaran operasional harian perbankan melalui pengelolaan aset perusahaan, pemeliharaan fasilitas, dan tata kelola lingkungan kerja.',
+        en: 'Supported daily banking operations through company asset inventory control, facility upkeep, and workplace operations management.',
+      },
+      highlights: {
+        id: [
+          'Menciptakan dan menjaga lingkungan kerja yang nyaman, aman, dan produktif.',
+          'Mengelola serta menginventarisasi aset perusahaan secara efisien.',
+          'Mendukung kelancaran operasional harian perusahaan secara menyeluruh.',
+        ],
+        en: [
+          'Maintained a safe, comfortable, and productive workplace environment.',
+          'Managed and inventoried company assets efficiently with structured tracking.',
+          'Supported seamless day-to-day corporate and branch operations.',
+        ],
+      },
+      tools: ['Inventarisasi Aset', 'Operasional Perbankan', 'General Affair'],
+    },
+    {
+      id: 'exp-tera-data',
+      code: '04',
+      role: {
+        id: 'Operator Produksi & Asisten HRD (PKL)',
+        en: 'Production Operator & HRD Assistant (Intern)',
+      },
+      organization: 'PT. TERA DATA INDONUSA',
+      locations: 'Indonesia',
+      period: {
+        id: 'September 2021 – Januari 2022',
+        en: 'September 2021 – January 2022',
+      },
+      summary: {
+        id: 'Menjalankan perakitan perangkat laptop Chromebook dan Quality Control sekaligus membantu administrasi kehadiran, penggajian, dan event karyawan bersama tim HRD.',
+        en: 'Executed industrial Chromebook assembly and Quality Control while supporting HR attendance tracking, payroll calculations, and monthly employee events.',
+      },
+      highlights: {
+        id: [
+          'Melakukan perakitan unit laptop Chromebook sesuai standar industri.',
+          'Menjalankan Quality Control (QC) hasil produksi berkoordinasi dengan tim Asisten HRD.',
+          'Merekap data kehadiran serta membantu perhitungan gaji karyawan sebagai Asisten HR.',
+          'Berperan sebagai sekretaris tim dalam merancang dan menyelenggarakan event bulanan karyawan.',
+        ],
+        en: [
+          'Assembled Chromebook laptop units in compliance with industrial manufacturing standards.',
+          'Executed production Quality Control (QC) in coordination with the HRD Assistant team.',
+          'Compiled employee attendance records and assisted with payroll calculations as HR Assistant.',
+          'Served as team secretary to plan and execute monthly employee engagement events.',
+        ],
+      },
+      tools: ['Perakitan Hardware', 'Quality Control', 'Rekap Presensi & Payroll', 'Sekretariat Event'],
     },
   ] as ExperienceItem[],
+  education: [
+    {
+      id: 'edu-ups',
+      code: 'EDU-01',
+      institution: 'UNIVERSITAS PANCASAKTI TEGAL',
+      period: {
+        id: '2022 – Sekarang',
+        en: '2022 – Present',
+      },
+      program: {
+        id: 'Program Studi: Informatika (Kelas Karyawan)',
+        en: 'Bachelor of Informatics (Evening / Working Class)',
+      },
+      scoreHighlight: {
+        id: 'Semester 8 · 144 SKS · IPK 3.76',
+        en: 'Semester 8 · 144 Credits · GPA 3.76',
+      },
+      details: {
+        id: 'Menempuh studi Informatika sambil berkarier penuh waktu dengan fokus pada rekayasa perangkat lunak, basis data, jaringan komputer, dan implementasi sistem IoT.',
+        en: 'Pursuing Informatics while working full-time, focusing on software engineering, database systems, computer networks, and IoT implementations.',
+      },
+    },
+    {
+      id: 'edu-smkn1',
+      code: 'EDU-02',
+      institution: 'SMK N 1 PEMALANG',
+      period: {
+        id: '2019 – 2022',
+        en: '2019 – 2022',
+      },
+      program: {
+        id: 'Jurusan: Teknik Komputer dan Jaringan',
+        en: 'Major: Computer and Network Engineering',
+      },
+      scoreHighlight: {
+        id: 'Nilai Akhir: 85',
+        en: 'Final Score: 85',
+      },
+      details: {
+        id: 'Prestasi & Peran: Juara Harapan I Lomba IT Networking & Koordinator Divisi Jaringan.',
+        en: 'Achievements & Role: 4th Place Winner in IT Networking Competition & Network Division Coordinator.',
+      },
+    },
+  ] as EducationItem[],
+  organizations: [
+    {
+      id: 'org-koppi',
+      code: 'ORG-01',
+      organization: 'KOPPI (Komunitas Photography Pancasakti)',
+      role: {
+        id: 'Koordinator Divisi Hunting',
+        en: 'Hunting Division Coordinator',
+      },
+      period: '2023 – 2024',
+      description: {
+        id: 'Mengoordinasikan kegiatan hunting foto di berbagai lokasi dan menyelenggarakan acara pameran fotografi.',
+        en: 'Coordinated multi-location photography hunting trips and organized campus photography exhibition events.',
+      },
+    },
+    {
+      id: 'org-osis',
+      code: 'ORG-02',
+      organization: 'OSIS SMK N 1 Pemalang',
+      role: {
+        id: 'Koordinator Bidang Keagamaan',
+        en: 'Religious Affairs Coordinator',
+      },
+      period: '2021 – 2022',
+      description: {
+        id: 'Merancang kegiatan peringatan Hari Raya Keagamaan dan mengorganisasi event siswa tingkat sekolah.',
+        en: 'Planned religious holiday commemorations and organized school-wide student events.',
+      },
+    },
+  ] as OrganizationItem[],
+  certifications: [
+    {
+      id: 'cert-bnsp',
+      title: {
+        id: 'Sertifikat Kompetensi BNSP — Operator Komputer Muda',
+        en: 'BNSP National Competency Certificate — Junior Computer Operator',
+      },
+      issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
+      year: 'Verified',
+      featured: true,
+      badgeLabel: {
+        id: 'Sertifikasi Nasional BNSP',
+        en: 'BNSP Verified',
+      },
+    },
+    {
+      id: 'cert-ai',
+      title: {
+        id: 'Workshop Berinovasi dengan AI',
+        en: 'Innovating with AI Workshop',
+      },
+      issuer: 'YPII x Kemenpora',
+      year: '2025',
+    },
+    {
+      id: 'cert-design',
+      title: {
+        id: 'Pelatihan Desain Grafis',
+        en: 'Graphic Design Training',
+      },
+      issuer: 'BLK Pemalang',
+      year: '2025',
+    },
+    {
+      id: 'cert-multimedia',
+      title: {
+        id: 'Pelatihan Multimedia',
+        en: 'Multimedia Training',
+      },
+      issuer: 'BLKK Darul Ulum, Belik, Kab. Pemalang',
+      year: '2023',
+    },
+    {
+      id: 'cert-python',
+      title: {
+        id: 'Pemrograman Python',
+        en: 'Python Programming',
+      },
+      issuer: 'Dicoding Indonesia',
+      year: '2023',
+    },
+    {
+      id: 'cert-pm',
+      title: {
+        id: 'Manajemen Proyek',
+        en: 'Project Management',
+      },
+      issuer: 'Dicoding Indonesia',
+      year: '2023',
+    },
+    {
+      id: 'cert-prakerin',
+      title: {
+        id: 'Prakerin Berbasis Projek',
+        en: 'Project-Based Industrial Internship',
+      },
+      issuer: 'PT Tera Data Indonusa',
+      year: '2021',
+    },
+  ] as CertificationItem[],
+  technicalSkills: [
+    {
+      id: 'skill-excel',
+      name: { id: 'Microsoft Excel', en: 'Microsoft Excel' },
+      levelLabel: { id: 'Ahli', en: 'Expert' },
+      detail: {
+        id: 'Rekonsiliasi, VBA Macro, Data Audit',
+        en: 'Reconciliation, VBA Macro, Data Audit',
+      },
+      percent: 96,
+    },
+    {
+      id: 'skill-word',
+      name: { id: 'Microsoft Word', en: 'Microsoft Word' },
+      levelLabel: { id: 'Ahli', en: 'Expert' },
+      detail: {
+        id: 'Mail Merge, Administrasi Korporat',
+        en: 'Mail Merge, Corporate Administration',
+      },
+      percent: 94,
+    },
+    {
+      id: 'skill-os',
+      name: {
+        id: 'Sistem Operasi Windows & Linux',
+        en: 'Windows & Linux Operating Systems',
+      },
+      levelLabel: { id: 'Ahli', en: 'Expert' },
+      detail: {
+        id: 'Jaringan & Troubleshooting',
+        en: 'Networking & Troubleshooting',
+      },
+      percent: 90,
+    },
+    {
+      id: 'skill-canva',
+      name: { id: 'Canva & Desain Grafis', en: 'Canva & Graphic Design' },
+      levelLabel: { id: 'Ahli', en: 'Expert' },
+      detail: {
+        id: 'Materi Presentasi & Komunikasi Visual',
+        en: 'Visual Communication & Collateral',
+      },
+      percent: 88,
+    },
+    {
+      id: 'skill-dev',
+      name: { id: 'Programming & Web/IoT', en: 'Programming & Web/IoT' },
+      levelLabel: { id: 'Menengah', en: 'Intermediate' },
+      detail: {
+        id: 'Python, React, TypeScript, Firebase, ESP32',
+        en: 'Python, React, TypeScript, Firebase, ESP32',
+      },
+      percent: 76,
+    },
+  ] as TechnicalSkillItem[],
+  softSkills: [
+    { id: 'Bertanggung Jawab', en: 'Responsible & Accountable' },
+    { id: 'Ulet, Jujur & Disiplin', en: 'Persistent, Honest & Disciplined' },
+    { id: 'Kerjasama Tim & Individual', en: 'Team Collaboration & Independent Execution' },
+  ] as BilingualText[],
   projects: [
     {
       id: 'prj-typing-race',
@@ -420,8 +757,8 @@ export const PROFILE_DATA = {
         en: 'Administration & Finance',
       },
       subtitle: {
-        id: 'Tata kelola kas, rekonsiliasi bank, dan analisis risiko kredit',
-        en: 'Cash governance, bank reconciliation, and credit risk evaluation',
+        id: 'Tata kelola kas, rekonsiliasi bank, dan analisis kredit',
+        en: 'Cash governance, bank reconciliation, and credit analysis',
       },
       accent: 'emerald',
       skills: [
@@ -430,20 +767,12 @@ export const PROFILE_DATA = {
           level: { id: 'Mutasi Harian & Rekonsel', en: 'Daily Statements & Rekonsel' },
         },
         {
-          name: { id: 'AR/AP Management', en: 'AR/AP Management' },
-          level: { id: 'Piutang, Hutang & Kas Kolektor', en: 'Receivables, Payables & Cash' },
+          name: { id: 'AR/AP Management & BRV', en: 'AR/AP Management & BRV' },
+          level: { id: 'Balancing Penjualan & Hutang', en: 'Daily Sales & Payables Balancing' },
         },
         {
-          name: { id: 'Bank Receipt Voucher (BRV)', en: 'Bank Receipt Voucher (BRV)' },
-          level: { id: 'Konsolidasi Lintas Posko', en: 'Multi-Branch Consolidation' },
-        },
-        {
-          name: { id: 'Analisis Kredit SLIK & IDEB OJK', en: 'SLIK & IDEB OJK Credit Analysis' },
-          level: { id: 'Evaluasi Kolektibilitas', en: 'Collectibility Assessment' },
-        },
-        {
-          name: { id: 'Audit Data Angsuran', en: 'Installment Data Auditing' },
-          level: { id: 'Validasi & Administrasi SP 1–3', en: 'Validation & SP 1–3 Issuance' },
+          name: { id: 'Analisis Kredit SLIK & IDEB', en: 'SLIK & IDEB Credit Analysis' },
+          level: { id: 'Pembiayaan Mikro & Kolektibilitas', en: 'Micro-Finance & Collectibility' },
         },
       ],
     },
@@ -455,30 +784,22 @@ export const PROFILE_DATA = {
         en: 'Web Development & Automation',
       },
       subtitle: {
-        id: 'Pengembangan aplikasi web modern dan efisiensi operasional kantor',
-        en: 'Modern web engineering and office workflow automation',
+        id: 'Aplikasi web modern dan efisiensi operasional kantor',
+        en: 'Modern web apps and office workflow automation',
       },
       accent: 'cyan',
       skills: [
         {
-          name: { id: 'React 19 & TypeScript', en: 'React 19 & TypeScript' },
-          level: { id: 'UI Interaktif & Canvas2D', en: 'Interactive UI & Canvas2D' },
+          name: { id: 'React, TypeScript & Tailwind CSS', en: 'React, TypeScript & Tailwind CSS' },
+          level: { id: 'UI Responsif & Canvas2D', en: 'Responsive UI & Canvas2D' },
         },
         {
-          name: { id: 'Tailwind CSS', en: 'Tailwind CSS' },
-          level: { id: 'Sistem Desain Responsif', en: 'Responsive Design Systems' },
+          name: { id: 'Excel VBA Macro & Mail Merge', en: 'Excel VBA Macro & Mail Merge' },
+          level: { id: 'Parser .txt IDEB & SP 1–3', en: 'IDEB .txt Parser & SP 1–3' },
         },
         {
-          name: { id: 'Firebase (Auth & Firestore)', en: 'Firebase (Auth & Firestore)' },
-          level: { id: 'Sinkronisasi & Security Rules', en: 'Realtime Sync & Security Rules' },
-        },
-        {
-          name: { id: 'Excel VBA Macro', en: 'Excel VBA Macro' },
-          level: { id: 'Parser .txt IDEB & Lookup', en: 'IDEB .txt Parser & Lookup' },
-        },
-        {
-          name: { id: 'Mail Merge & GitHub Actions CI/CD', en: 'Mail Merge & GitHub Actions CI/CD' },
-          level: { id: 'Otomasi Dokumen & Deploy', en: 'Document & Deploy Automation' },
+          name: { id: 'Firebase & GitHub Actions CI/CD', en: 'Firebase & GitHub Actions CI/CD' },
+          level: { id: 'Auth, Firestore & Deploy', en: 'Auth, Firestore & Deploy' },
         },
       ],
     },
@@ -486,58 +807,28 @@ export const PROFILE_DATA = {
       id: 'pillar-iot',
       code: '03',
       title: {
-        id: 'Mikrokontroler & IoT',
-        en: 'Microcontrollers & IoT',
+        id: 'Mikrokontroler & Infrastruktur IT',
+        en: 'Microcontrollers & IT Infra',
       },
       subtitle: {
-        id: 'Integrasi sensor fisik dengan dashboard web secara real-time',
-        en: 'Connecting physical sensors to real-time web dashboards',
+        id: 'Integrasi sensor fisik, jaringan, dan troubleshooting hardware',
+        en: 'Physical sensor integration, networking, and hardware diagnostics',
       },
       accent: 'emerald',
       skills: [
         {
-          name: { id: 'Mikrokontroler ESP32', en: 'ESP32 Microcontroller' },
-          level: { id: 'Konektivitas Wi-Fi & Firmware', en: 'Wi-Fi Telemetry & Firmware' },
+          name: { id: 'ESP32 & Sensor Fisik', en: 'ESP32 & Physical Sensors' },
+          level: { id: 'PIR, HC-SR04, Suara & LCD', en: 'PIR, HC-SR04, Sound & LCD' },
         },
         {
-          name: { id: 'Integrasi Sensor Fisik', en: 'Physical Sensor Integration' },
-          level: { id: 'PIR, HC-SR04 & Sensor Suara', en: 'PIR, HC-SR04 & Sound Sensor' },
+          name: { id: 'Windows, Linux & Jaringan (TKJ)', en: 'Windows, Linux & Networking' },
+          level: { id: 'Troubleshooting & QC Hardware', en: 'Troubleshooting & Hardware QC' },
         },
         {
-          name: { id: 'Realtime Database Sync', en: 'Realtime Database Sync' },
-          level: { id: 'Pemantauan Status Multi-Ruang', en: 'Multi-Room State Streaming' },
-        },
-        {
-          name: { id: 'Prototyping Hardware', en: 'Hardware Prototyping' },
-          level: { id: 'LCD, Relay & Check-In QR', en: 'LCD, Relays & QR Check-In' },
+          name: { id: 'Realtime Database Telemetry', en: 'Realtime Database Telemetry' },
+          level: { id: 'Monitoring Multi-Ruang & QR', en: 'Multi-Room Monitor & QR Check-In' },
         },
       ],
     },
   ] as SkillPillar[],
-  education: [
-    {
-      id: 'edu-ut-ups',
-      code: 'EDU-01',
-      institution: 'UPS Tegal – Universitas Terbuka Semarang',
-      program: {
-        id: 'Pengembangan Akademik: Sistem Informasi / Sains Data & Infrastruktur IT',
-        en: 'Academic Development: Information Systems / Data Science & IT Infrastructure',
-      },
-      focus: {
-        id: 'Fokus pada struktur basis data, analisis data terapan, arsitektur jaringan, dan pengembangan sistem informasi berbasis kebutuhan bisnis nyata.',
-        en: 'Focused on database architecture, applied data analysis, network infrastructure, and building information systems aligned with real operational needs.',
-      },
-      period: 'Sistem Informasi & Sains Data',
-      highlights: {
-        id: [
-          'Mengintegrasikan fondasi akademik Sistem Informasi dan Sains Data dengan implementasi praktis pada rekonsiliasi keuangan.',
-          'Menerapkan konsep infrastruktur IT dan basis data real-time melalui proyek IoT monitoring kelas (J101–J104) serta aplikasi web berbasis cloud.',
-        ],
-        en: [
-          'Bridging Information Systems and Data Science foundations with practical financial reconciliation tooling.',
-          'Applying IT infrastructure and real-time database concepts through multi-room IoT monitoring (J101–J104) and cloud web applications.',
-        ],
-      },
-    },
-  ] as EducationItem[],
 };

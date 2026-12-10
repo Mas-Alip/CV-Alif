@@ -16,6 +16,7 @@ export function Navbar({ lang, onToggleLang, onPrintCv }: NavbarProps) {
     { href: '#about', label: t(PROFILE_DATA.nav.about, lang) },
     { href: '#experience', label: t(PROFILE_DATA.nav.experience, lang) },
     { href: '#projects', label: t(PROFILE_DATA.nav.projects, lang) },
+    { href: '#credentials', label: t(PROFILE_DATA.nav.credentials, lang) },
     { href: '#skills', label: t(PROFILE_DATA.nav.skills, lang) },
     { href: '#contact', label: t(PROFILE_DATA.nav.contact, lang) },
   ];
@@ -26,7 +27,7 @@ export function Navbar({ lang, onToggleLang, onPrintCv }: NavbarProps) {
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-white/[0.08] bg-[#0B0F19]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1140px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8">
+      <div className="mx-auto flex h-16 max-w-[1140px] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-6">
         <a
           href="#about"
           className="font-sans text-xl font-extrabold tracking-tight text-[#F8FAFC] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10B981]"
@@ -36,7 +37,7 @@ export function Navbar({ lang, onToggleLang, onPrintCv }: NavbarProps) {
 
         <nav
           aria-label={lang === 'id' ? 'Navigasi utama' : 'Primary navigation'}
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-5 md:flex"
         >
           {navItems.map((item) => (
             <a

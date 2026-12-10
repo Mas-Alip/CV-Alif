@@ -43,16 +43,27 @@ test('getCategoryCounts computes totals across all categories', () => {
   });
 });
 
-test('formatMetricValue rounds and clamps negative numbers cleanly', () => {
-  assert.equal(formatMetricValue(100, '% Terstruktur'), '100% Terstruktur');
+test('formatMetricValue rounds and clamps negative numbers cleanly and formats GPA', () => {
+  assert.equal(formatMetricValue(7, ' Sertifikasi'), '7 Sertifikasi');
+  assert.equal(formatMetricValue(376, '', 'gpa'), '3.76');
   assert.equal(formatMetricValue(3.6, ' Wilayah'), '4 Wilayah');
   assert.equal(formatMetricValue(-5, '+'), '0+');
 });
 
-test('buildWhatsAppUrl strips formatting characters and includes encoded greeting', () => {
-  const url = buildWhatsAppUrl('+62 812-0000-0000', 'id');
-  assert.match(url, /^https:\/\/wa\.me\/6281200000000\?text=/);
+test('buildWhatsAppUrl strips formatting characters and includes encoded greeting for official number', () => {
+  const url = buildWhatsAppUrl(PROFILE_DATA.contact.whatsappDisplay, 'id');
+  assert.match(url, /^https:\/\/wa\.me\/62881037280094\?text=/);
   assert.match(url, /Alif%20Adji/);
+});
+
+test('PROFILE_DATA maintains reverse-chronological work experience and official credentials', () => {
+  assert.equal(PROFILE_DATA.fullName, 'ALIF ADJI SHAPUTRA');
+  assert.equal(PROFILE_DATA.experiences.length, 4);
+  assert.equal(PROFILE_DATA.experiences[0].organization, 'PT CCM FINANCE');
+  assert.equal(PROFILE_DATA.experiences[3].organization, 'PT. TERA DATA INDONUSA');
+  assert.equal(PROFILE_DATA.education.length, 2);
+  assert.equal(PROFILE_DATA.organizations.length, 2);
+  assert.equal(PROFILE_DATA.certifications.length, 7);
 });
 
 test('t resolves Indonesian and English strings accurately', () => {

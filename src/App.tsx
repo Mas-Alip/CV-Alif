@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { CheckCircle2 } from 'lucide-react';
+import { AtsPrintResume } from './components/AtsPrintResume';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { HeroSection } from './components/HeroSection';
 import { Navbar } from './components/Navbar';
+import { OrganizationsAndCertsSection } from './components/OrganizationsAndCertsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsAndEducationSection } from './components/SkillsAndEducationSection';
-import { PROFILE_DATA, type Language } from './data/profileData';
+import { type Language } from './data/profileData';
 
 export default function App() {
   const [lang, setLang] = useState<Language>('id');
@@ -81,50 +83,38 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="print-root min-h-screen bg-[#0B0F19] text-[#F8FAFC]">
-        {/* Print-only Executive CV Document Header */}
-        <div className="print-only hidden border-b-2 border-slate-800 pb-4 mb-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h1 className="text-2xl font-bold text-slate-900">{PROFILE_DATA.fullName}</h1>
-            <span className="font-mono text-xs text-slate-600">{PROFILE_DATA.location}</span>
-          </div>
-          <p className="mt-1 font-mono text-xs font-semibold text-emerald-800">
-            {PROFILE_DATA.headline}
-          </p>
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10pt] text-slate-700">
-            <span>{PROFILE_DATA.contact.email}</span>
-            <span>·</span>
-            <span>{PROFILE_DATA.contact.whatsappDisplay}</span>
-            <span>·</span>
-            <span>{PROFILE_DATA.contact.githubHandle}</span>
-          </div>
+        {/* Interactive Web Portfolio */}
+        <div className="no-print">
+          <Navbar lang={lang} onToggleLang={setLang} onPrintCv={handlePrintCv} />
+
+          <main>
+            <HeroSection lang={lang} />
+            <ExperienceSection lang={lang} />
+            <ProjectsSection lang={lang} />
+            <OrganizationsAndCertsSection lang={lang} />
+            <SkillsAndEducationSection lang={lang} />
+            <ContactSection
+              lang={lang}
+              copiedField={copiedField}
+              onCopy={handleCopy}
+              onPrintCv={handlePrintCv}
+            />
+          </main>
+
+          {toastMessage && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="fixed right-4 bottom-4 z-50 flex items-center gap-2.5 rounded-lg border border-[#10B981]/40 bg-[#111827]/95 px-4 py-3 text-xs font-medium text-[#F8FAFC] shadow-xl backdrop-blur-md sm:right-6 sm:bottom-6"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" aria-hidden="true" />
+              <span>{toastMessage}</span>
+            </div>
+          )}
         </div>
 
-        <Navbar lang={lang} onToggleLang={setLang} onPrintCv={handlePrintCv} />
-
-        <main>
-          <HeroSection lang={lang} />
-          <ExperienceSection lang={lang} />
-          <ProjectsSection lang={lang} />
-          <SkillsAndEducationSection lang={lang} />
-          <ContactSection
-            lang={lang}
-            copiedField={copiedField}
-            onCopy={handleCopy}
-            onPrintCv={handlePrintCv}
-          />
-        </main>
-
-        {/* Subtle Toast Notification */}
-        {toastMessage && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="no-print fixed right-4 bottom-4 z-50 flex items-center gap-2.5 rounded-lg border border-[#10B981]/40 bg-[#111827]/95 px-4 py-3 text-xs font-medium text-[#F8FAFC] shadow-xl backdrop-blur-md sm:right-6 sm:bottom-6"
-          >
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" aria-hidden="true" />
-            <span>{toastMessage}</span>
-          </div>
-        )}
+        {/* ATS-Standard Printable CV Document */}
+        <AtsPrintResume lang={lang} />
       </div>
     </MotionConfig>
   );

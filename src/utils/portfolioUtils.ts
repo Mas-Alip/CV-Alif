@@ -36,8 +36,11 @@ export function getCategoryCounts(
 /**
  * Format an animated counter value cleanly with tabular suffix.
  */
-export function formatMetricValue(currentValue: number, suffix: string): string {
+export function formatMetricValue(currentValue: number, suffix: string, metricId?: string): string {
   const safeValue = Math.max(0, Math.round(currentValue));
+  if (metricId === 'gpa') {
+    return (safeValue / 100).toFixed(2);
+  }
   return `${safeValue}${suffix}`;
 }
 
